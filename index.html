@@ -4,37 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GINESYA</title>
-<meta name="claude:search" content="Sito istituzionale di un marchio di gin artigianale con botaniche delle Isole Canarie. Presenta i due gin, la lavorazione a mano, le persone dietro il marchio, l'area per operatori professionali e i contatti, in italiano, inglese e spagnolo. Pagina scura con foto di bottiglie, accenti giallo e corallo.">
+<meta name="claude:search" content="Sito istituzionale di un marchio di gin artigianale con botaniche delle Isole Canarie. Presenta i due gin, la lavorazione a mano, le persone dietro il marchio, i lavori in corso, l'area per operatori professionali e i contatti, in italiano, inglese e spagnolo. Pagina scura color oceano con foto di bottiglie tra sabbia, conchiglie e stelle marine, bolle che salgono e animazioni allo scorrimento.">
 <meta name="description" content="GINESYA Canary Botanicals: gin premium con botaniche delle Isole Canarie, finito a mano bottiglia per bottiglia. Katja Russo e Riccardo Siviero.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--night:#0c1820;--sea:#13303d;--paper:#ffffff;--ink:#14202a;--mute:#5b6770;--yellow:#f2d33a;--coral:#ee5f3f;--line:#dfe4e7}
+:root{--deep:#06202a;--sea:#0b3440;--aqua:#46d3d6;--sand:#8b4a2b;--yellow:#f2d33a;--coral:#ee5f3f;--foam:#e8f6f5;--ink:#0c1d24}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
-h2{font-size:clamp(32px,5vw,48px)}p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--deep);color:var(--foam);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.06;margin:0 0 .45em}
+h2{font-size:clamp(34px,5vw,54px)}p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;display:block}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor}
-.btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
-img{max-width:100%;display:block}html{scroll-padding-top:80px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;transition:transform .3s,background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}.btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto;z-index:10;transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(255,255,255,.97);box-shadow:0 2px 20px rgba(0,0,0,.18)}
 header .w{display:flex;align-items:center;gap:20px;min-height:72px}
-header .logo img{height:40px;width:auto}
+header .logo{background:#fff;border-radius:6px;padding:6px 12px}
+header .logo img{height:34px;width:auto}
 nav{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
-nav a{text-decoration:none}nav a:hover{color:var(--coral)}
+nav a{text-decoration:none;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+header.solid nav a{color:var(--ink);text-shadow:none}nav a:hover{color:var(--yellow)!important}
 .lang{display:flex;gap:4px}
-.lang button{font:600 13px Manrope,sans-serif;border:1px solid var(--line);background:#fff;border-radius:6px;min-width:40px;min-height:36px;cursor:pointer;color:var(--ink)}
-.lang button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
-@media(max-width:860px){nav{display:none}.lang{margin-left:auto}}
+.lang button{font:600 13px Manrope,sans-serif;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);border-radius:6px;min-width:40px;min-height:36px;cursor:pointer;color:#fff}
+header.solid .lang button{border-color:#d5dde0;background:#fff;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--yellow)!important;color:var(--ink)!important;border-color:var(--yellow)!important}
+@media(max-width:900px){nav{display:none}.lang{margin-left:auto}}
 </style>
-<header><div class="w">
+<header id="hd"><div class="w">
  <a class="logo" href="#top" aria-label="GINESYA"><img src="img/logo.png" alt="GINESYA® Canary Botanicals"></a>
  <nav>
   <a href="#gin" data-t="n1">Il gin</a><a href="#mano" data-t="n2">Fatto a mano</a><a href="#noi" data-t="n3">Chi siamo</a><a href="#lavori" data-t="n6">Lavori in corso</a><a href="#pro" data-t="n4">Professionisti</a><a href="#contatti" data-t="n5">Contatti</a>
@@ -43,133 +49,171 @@ nav a{text-decoration:none}nav a:hover{color:var(--coral)}
 </div></header>
 
 <style>
-.hero{background:#000;color:#fff;position:relative;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:32px;min-height:min(86vh,720px);padding-block:48px}
-.hero h1{font-size:clamp(38px,6vw,64px)}
-.hero p{color:#d6dde1;font-size:19px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .pic{align-self:stretch;background:url(img/coppia-ginesya_2.jpg) center/cover no-repeat;min-height:420px;border-radius:4px}
-.tag{display:inline-block;margin-bottom:18px;color:var(--yellow);font-weight:700;font-size:15px}
-@media(max-width:860px){.hero .w{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;min-height:360px}}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;align-items:end;background:var(--deep)}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) 60% 68%/cover no-repeat;transform:scale(1.18);animation:kb 22s ease-out forwards,open 1.6s cubic-bezier(.7,0,.2,1) both}
+@keyframes kb{to{transform:scale(1.02)}}
+@keyframes open{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0 0 0 0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,32,42,.88) 0%,rgba(6,32,42,.55) 45%,rgba(6,32,42,0) 75%),linear-gradient(0deg,rgba(6,32,42,.9) 0%,rgba(6,32,42,0) 40%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:110px;padding-top:120px}
+.hero h1{font-size:clamp(42px,7vw,86px);max-width:12ch}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(3deg);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p,.hero .tag,.hero .ctas{opacity:0;animation:fade 1.2s ease forwards}
+.hero .tag{animation-delay:1s;display:inline-block;color:var(--yellow);font-weight:700;margin-bottom:16px}
+.hero p{animation-delay:1.9s;font-size:19px;color:#d9eeee}.hero .ctas{animation-delay:2.2s;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.bub{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bub i{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid rgba(220,250,250,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(70,211,214,.08) 60%);animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-110vh);opacity:0}}
+.wave{position:absolute;left:0;bottom:-1px;z-index:3;height:70px;width:200%;animation:sway 14s linear infinite}
+@keyframes sway{to{transform:translateX(-50%)}}
+.scroll-hint{position:absolute;z-index:4;left:50%;bottom:78px;width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:14px;transform:translateX(-50%)}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:dot 1.8s infinite}
+@keyframes dot{to{transform:translateY(14px);opacity:0}}
+body:not(.go) .hero *{animation-play-state:paused!important}
+@media(max-width:760px){.hero::after{background:linear-gradient(0deg,rgba(6,32,42,.95) 0%,rgba(6,32,42,.6) 50%,rgba(6,32,42,.1) 100%)}.scroll-hint{display:none}}
 </style>
-<section class="hero" id="top"><div class="w">
- <div>
+<section class="hero" id="top">
+ <div class="bg" role="img" aria-label="Le due bottiglie GINESYA adagiate sulla sabbia tra conchiglie, roccia e una stella marina"></div>
+ <div class="bub" id="bub"></div>
+ <div class="w">
   <span class="tag" data-t="h0">Canary Botanicals · 42% vol</span>
-  <h1 data-t="h1">Il gin delle Isole Canarie, finito a mano.</h1>
+  <h1 id="h1" data-t="h1">Il gin delle Isole Canarie, finito a mano.</h1>
   <p data-t="h2">Botaniche raccolte a Gran Canaria, distillazione artigianale in piccoli lotti, etichette applicate una per una. Due gin, una storia di persone.</p>
   <div class="ctas"><a class="btn y" href="https://ginesya.store" data-t="h3">Acquista su ginesya.store</a><a class="btn" href="#pro" data-t="h4">Sei un professionista?</a></div>
  </div>
- <div class="pic" role="img" aria-label="Le due bottiglie GINESYA, London Dry Premium e Gin Premium, su fondo nero"></div>
-</div></section>
+ <span class="scroll-hint" aria-hidden="true"></span>
+ <svg class="wave" viewBox="0 0 2880 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#06202a" d="M0 35 Q180 0 360 35 T720 35 T1080 35 T1440 35 T1800 35 T2160 35 T2520 35 T2880 35 V70 H0Z"/></svg>
+</section>
 
 <style>
-#gin{padding:88px 0;background:#fff}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px}
-.card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);background:var(--c);color:var(--night);border-radius:4px;overflow:hidden}
-.card img{width:100%;height:100%;object-fit:cover}
-.card div{padding:28px}
-.card h3{font-size:30px}.card .sub{font-weight:700;margin-bottom:12px}
-.card ul{margin:0;padding-left:18px}
-@media(max-width:900px){.duo{grid-template-columns:1fr}}
-@media(max-width:520px){.card{grid-template-columns:1fr}.card img{height:300px}}
+.marq{overflow:hidden;border-block:1px solid rgba(70,211,214,.25);padding:16px 0;background:var(--deep)}
+.marq div{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:var(--aqua);white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+#gin{padding:110px 0}
+#gin .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.card{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:3/4;background:#000;isolation:isolate}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card .tx{position:absolute;inset:auto 0 0;padding:28px;background:linear-gradient(0deg,rgba(6,32,42,.95),rgba(6,32,42,0));z-index:2}
+.card h3{font-size:clamp(28px,3vw,38px);margin-bottom:6px}
+.card .pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink);background:var(--c);margin-bottom:12px}
+.card p{margin:0;color:#d9eeee}
+.card:nth-child(2){margin-top:80px}
+@media(max-width:860px){#gin .intro,.duo{grid-template-columns:1fr}.card:nth-child(2){margin-top:0}}
 </style>
 <section id="gin"><div class="w">
- <h2 data-t="g0">Due gin, due anime</h2>
- <p data-t="g1">Entrambi 70 cl, 42% vol, con le botaniche delle Isole Canarie. Si riconoscono dall'etichetta: la tuffatrice e la sirena.</p>
+ <div class="intro"><h2 class="rv" data-t="g0">Due gin, due anime</h2><p class="rv d1" data-t="g1">Entrambi 70 cl, 42% vol, con le botaniche delle Isole Canarie. Si riconoscono dall'etichetta: la tuffatrice e la sirena.</p></div>
  <div class="duo">
-  <article class="card" style="--c:var(--yellow)"><img src="img/gin-london-dry_1.jpg" alt="Bottiglia GINESYA London Dry Premium, etichetta gialla">
-   <div><h3>London Dry Premium</h3><p class="sub" data-t="g2">Etichetta gialla</p><p data-t="g3">Essenziale e diretto. Il gin per il Gin Tonic classico, con una scorza di limone.</p></div></article>
-  <article class="card" style="--c:#f6a58f"><img src="img/gin-premium_1.jpg" alt="Bottiglia GINESYA Gin Premium, etichetta corallo">
-   <div><h3>Gin Premium</h3><p class="sub" data-t="g4">Etichetta corallo</p><p data-t="g5">Morbido e aromatico. Da provare nel Gin Tonic mediterraneo con arancia e rosmarino.</p></div></article>
+  <article class="card rv" style="--c:var(--yellow)"><img src="img/london.jpg" alt="GINESYA London Dry Premium, etichetta gialla con la tuffatrice, sulla sabbia accanto a conchiglie e una stella marina" loading="lazy">
+   <div class="tx"><span class="pill" data-t="g2">Etichetta gialla</span><h3>London Dry Premium</h3><p data-t="g3">Essenziale e diretto. Il gin per il Gin Tonic classico, con una scorza di limone.</p></div></article>
+  <article class="card rv d2" style="--c:#f38b72"><img src="img/premium.jpg" alt="GINESYA Gin Premium, etichetta corallo con la sirena, sulla sabbia con una stella marina" loading="lazy">
+   <div class="tx"><span class="pill" data-t="g4">Etichetta corallo</span><h3>Gin Premium</h3><p data-t="g5">Morbido e aromatico. Da provare nel Gin Tonic mediterraneo con arancia e rosmarino.</p></div></article>
  </div>
 </div></section>
 
 <style>
-#mano{background:var(--night);color:#fff;padding:88px 0}
-#mano .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-#mano img{border-radius:4px}
-.steps{display:grid;gap:14px;margin-top:24px}
-.steps div{border-left:3px solid var(--coral);padding:4px 0 4px 16px;color:#d6dde1}
-.steps b{display:block;color:#fff}
+#mano{position:relative;padding:110px 0;background:linear-gradient(180deg,var(--deep),var(--sea))}
+#mano .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+#mano .ph{border-radius:6px;overflow:hidden;aspect-ratio:4/5}
+#mano .ph img{width:100%;height:100%;object-fit:cover}
+.steps{display:grid;gap:22px;margin-top:28px}
+.steps>div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px;align-items:start}
+.steps svg{width:54px;height:54px}
+.steps b{display:block;font-size:19px;color:#fff;margin-bottom:2px}.steps span{color:#cfe6e6}
 @media(max-width:860px){#mano .w{grid-template-columns:1fr}}
 </style>
 <section id="mano"><div class="w">
- <img src="img/fatto_a_mano.jpg" alt="Etichetta GINESYA con il numero di lotto timbrato a mano">
+ <div class="ph rv"><img class="px" src="img/mano.jpg" alt="Bottiglia GINESYA London Dry tra sabbia, roccia e un fiore giallo" loading="lazy"></div>
  <div>
-  <h2 data-t="m0">Fatto a mano, bottiglia per bottiglia</h2>
-  <p data-t="m1">Ogni bottiglia GINESYA passa dalle nostre mani prima di arrivare alle vostre. Nessuna macchina nel confezionamento.</p>
+  <h2 class="rv" data-t="m0">Fatto a mano, bottiglia per bottiglia</h2>
+  <p class="rv d1" data-t="m1">Ogni bottiglia GINESYA passa dalle nostre mani prima di arrivare alle vostre. Nessuna macchina nel confezionamento.</p>
   <div class="steps">
-   <div><b data-t="m2">Botaniche delle Canarie</b><span data-t="m3">Le abbiamo prese noi, direttamente in una fattoria di Gran Canaria.</span></div>
-   <div><b data-t="m4">Piccoli lotti</b><span data-t="m5">Distillato da una distilleria artigianale italiana.</span></div>
-   <div><b data-t="m6">Etichette a mano</b><span data-t="m7">Applicate una per una, con il numero di lotto timbrato a mano.</span></div>
+   <div class="rv d1"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="none" stroke="#46d3d6"/><path d="M27 40V22M27 30c-6 0-9-4-9-9 6 0 9 4 9 9zm0-4c5 0 8-3 8-8-5 0-8 3-8 8z" fill="none" stroke="#f2d33a" stroke-width="2" stroke-linecap="round"/></svg><div><b data-t="m2">Botaniche delle Canarie</b><span data-t="m3">Le abbiamo prese noi, direttamente in una fattoria di Gran Canaria.</span></div></div>
+   <div class="rv d2"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="none" stroke="#46d3d6"/><path d="M22 14h10M23 14v6c-4 2-6 6-6 10v10h20V30c0-4-2-8-6-10v-6" fill="none" stroke="#f2d33a" stroke-width="2" stroke-linejoin="round"/></svg><div><b data-t="m4">Piccoli lotti</b><span data-t="m5">Distillato da una distilleria artigianale italiana.</span></div></div>
+   <div class="rv d3"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="none" stroke="#46d3d6"/><path d="M27 15l3.5 7.5 8 .8-6 5.4 1.8 8L27 32.6l-7.3 4.1 1.8-8-6-5.4 8-.8z" fill="none" stroke="#f2d33a" stroke-width="2" stroke-linejoin="round"/></svg><div><b data-t="m6">Etichette a mano</b><span data-t="m7">Applicate una per una, con il numero di lotto timbrato a mano.</span></div></div>
   </div>
  </div>
 </div></section>
 
 <style>
-#noi{padding:88px 0;background:#fff}
-#noi .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
-#noi figure{margin:0}#noi figcaption{font-size:14px;color:var(--mute);margin-top:10px}
-#noi .sig{font-family:"Playfair Display",serif;font-size:22px}
-@media(max-width:860px){#noi .w{grid-template-columns:1fr}}
+#noi{padding:110px 0;background:var(--foam);color:var(--ink)}
+#noi .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+#noi figure{margin:0;position:relative}
+#noi figure img{border-radius:6px;box-shadow:0 30px 60px -30px rgba(6,32,42,.6)}
+#noi figcaption{font-size:14px;color:#4c6168;margin-top:12px}
+#noi .sig{font-family:"Playfair Display",serif;font-style:italic;font-size:26px;color:var(--sand)}
+#noi .star{position:absolute;width:90px;right:-24px;top:-30px;z-index:2;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){#noi .w{grid-template-columns:1fr}#noi .star{right:8px}}
 </style>
 <section id="noi"><div class="w">
  <div>
-  <h2>Katja Russo e Riccardo Siviero</h2>
-  <p data-t="c1">GINESYA siamo noi due. Lo abbiamo costruito con le nostre mani fin dal primo giorno: le botaniche le siamo andati a prendere in una fattoria di Gran Canaria e le abbiamo portate noi in distilleria.</p>
-  <p data-t="c2">Abbiamo registrato il marchio GINESYA® nell'Unione Europea, fatto disegnare le etichette con la tuffatrice e la sirena e scelto di produrre in piccoli lotti. È stata una strada lunga e ci abbiamo messo tutto.</p>
-  <p class="sig">Katja e Riccardo</p>
+  <h2 class="rv">Katja Russo e Riccardo Siviero</h2>
+  <p class="rv d1" data-t="c1">GINESYA siamo noi due. Lo abbiamo costruito con le nostre mani fin dal primo giorno: le botaniche le siamo andati a prendere in una fattoria di Gran Canaria e le abbiamo portate noi in distilleria.</p>
+  <p class="rv d2" data-t="c2">Abbiamo registrato il marchio GINESYA® nell'Unione Europea, fatto disegnare le etichette con la tuffatrice e la sirena e scelto di produrre in piccoli lotti. È stata una strada lunga e ci abbiamo messo tutto.</p>
+  <p class="sig rv d3">Katja e Riccardo</p>
  </div>
- <figure><img src="img/team.jpg" alt="Katja Russo e Riccardo Siviero accanto al bagagliaio pieno di casse di botaniche"><figcaption data-t="c4">Gran Canaria, 2023: il bagagliaio carico di casse di botaniche, l'inizio dell'avventura.</figcaption></figure>
+ <figure class="rv d1">
+  <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4c4 14 6 28 8 34 8 2 24 1 38 3-12 8-24 14-30 18 1 10 8 24 12 37-11-9-20-19-28-24-8 5-17 15-28 24 4-13 11-27 12-37-6-4-18-10-30-18 14-2 30-1 38-3 2-6 4-20 8-34z" fill="#f2ede4" stroke="#cbbfae" stroke-width="1.5"/></svg>
+  <img src="img/team.jpg" alt="Katja Russo e Riccardo Siviero accanto al bagagliaio pieno di casse di botaniche" loading="lazy">
+  <figcaption data-t="c4">Gran Canaria, 2023: il bagagliaio carico di casse di botaniche, l'inizio dell'avventura.</figcaption>
+ </figure>
 </div></section>
 
 <style>
-#lavori{background:var(--yellow);color:var(--night);padding:72px 0}
-#lavori .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-#lavori .big{font-family:"Playfair Display",serif;font-size:clamp(30px,4.4vw,44px);line-height:1.1;margin:0}
-@media(max-width:860px){#lavori .w{grid-template-columns:1fr}}
+#lavori{position:relative;padding:130px 0;overflow:hidden;color:#fff;background:var(--deep)}
+#lavori .bg{position:absolute;inset:-15% 0;background:url(img/palme.jpg) center/cover;opacity:.45}
+#lavori::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,32,42,.2),rgba(6,32,42,.85))}
+#lavori .w{position:relative;z-index:2;text-align:center}
+#lavori p{margin-inline:auto;color:#e6f4f3}
+#lavori .big{font-family:"Playfair Display",serif;font-size:clamp(40px,7vw,80px);line-height:1;margin:0 auto 24px;color:var(--yellow)}
 </style>
-<section id="lavori"><div class="w">
- <p class="big" data-t="w0">Lavori in corso</p>
- <div>
-  <p data-t="w1">Il gin è solo l'inizio. Stiamo preparando nuovi progetti GINESYA, con la stessa cura e la stessa filosofia: piccole quantità, fatte bene.</p>
-  <p data-t="w2">Qui racconteremo le novità man mano che prendono forma. Per non perderle, seguici su Instagram.</p>
-  <a class="btn" href="https://www.instagram.com/ginesya_gin/">@ginesya_gin</a>
- </div>
+<section id="lavori"><div class="bg px" aria-hidden="true"></div><div class="w">
+ <p class="big rv" data-t="w0">Lavori in corso</p>
+ <p class="rv d1" data-t="w1">Il gin è solo l'inizio. Stiamo preparando nuovi progetti GINESYA, con la stessa cura e la stessa filosofia: piccole quantità, fatte bene.</p>
+ <p class="rv d2" data-t="w2">Qui racconteremo le novità man mano che prendono forma. Per non perderle, seguici su Instagram.</p>
+ <a class="btn rv d3" href="https://www.instagram.com/ginesya_gin/">@ginesya_gin</a>
 </div></section>
 
 <style>
-#pro{background:var(--coral);color:var(--night);padding:88px 0}
-#pro .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
-#pro ul{margin:0 0 24px;padding-left:20px}
-#pro .btn{background:var(--night);border-color:var(--night);color:#fff}
-#pro img{border-radius:4px}
+#pro{background:var(--coral);color:var(--ink);padding:110px 0}
+#pro .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+#pro ul{margin:0 0 28px;padding:0;list-style:none;display:grid;gap:10px}
+#pro li{padding-left:28px;position:relative}#pro li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}
+#pro .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+#pro .ph{border-radius:6px;overflow:hidden;aspect-ratio:4/5}#pro .ph img{width:100%;height:100%;object-fit:cover}
 @media(max-width:860px){#pro .w{grid-template-columns:1fr}}
 </style>
 <section id="pro"><div class="w">
  <div>
-  <h2 data-t="p0">Per enoteche, ristoranti, bar e importatori</h2>
-  <p data-t="p1">Riserviamo agli operatori professionali un listino dedicato e condizioni sulle quantità.</p>
-  <ul><li data-t="p2">Italia: ordini diretti con consegna dal nostro deposito di Torino.</li><li data-t="p3">Estero: vendiamo solo a operatori professionali, con accise assolte nel paese di destinazione.</li><li data-t="p4">Casse da 6 bottiglie, anche miste.</li></ul>
-  <a class="btn" href="https://ginesya.store/pages/area-professionisti" data-t="p5">Richiedi l'accesso professionale</a>
+  <h2 class="rv" data-t="p0">Per enoteche, ristoranti, bar e importatori</h2>
+  <p class="rv d1" data-t="p1">Riserviamo agli operatori professionali un listino dedicato e condizioni sulle quantità.</p>
+  <ul class="rv d2"><li data-t="p2">Italia: ordini diretti con consegna dal nostro deposito di Torino.</li><li data-t="p3">Estero: vendiamo solo a operatori professionali, con accise assolte nel paese di destinazione.</li><li data-t="p4">Casse da 6 bottiglie, anche miste.</li></ul>
+  <a class="btn rv d3" href="https://ginesya.store/pages/area-professionisti" data-t="p5">Richiedi l'accesso professionale</a>
  </div>
- <img src="img/coppia-ginesya_1.jpg" alt="Le due bottiglie GINESYA, London Dry Premium e Gin Premium">
+ <div class="ph rv d1"><img class="px" src="img/pro.jpg" alt="Le due bottiglie GINESYA tra foglie di palma, sabbia, menta e un fiore giallo" loading="lazy"></div>
 </div></section>
 
 <style>
-#contatti{background:var(--night);color:#d6dde1;padding:72px 0 40px}
+#contatti{background:var(--deep);color:#cfe1e2;padding:90px 0 40px}
 #contatti h2{color:#fff}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:48px}
-.cols b{display:block;color:#fff;margin-bottom:6px}
-.legal{border-top:1px solid #2a3a45;padding-top:20px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:56px}
+.cols b{display:block;color:var(--aqua);margin-bottom:6px}
+.legal{border-top:1px solid #1d4250;padding-top:20px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
 </style>
 <footer id="contatti"><div class="w">
- <h2 data-t="f0">Contatti</h2>
+ <h2 class="rv" data-t="f0">Contatti</h2>
  <div class="cols">
-  <div><b>Email</b><a href="mailto:info@ginesya.es">info@ginesya.es</a></div>
-  <div><b data-t="f1">Telefono</b><a href="tel:+393519665593">+39 351 966 5593</a><br><a href="tel:+34644955566">+34 644 955 566</a></div>
-  <div><b data-t="f2">Negozio e social</b><a href="https://ginesya.store">ginesya.store</a><br><a href="https://www.instagram.com/ginesya_gin/">Instagram @ginesya_gin</a></div>
+  <div class="rv"><b>Email</b><a href="mailto:info@ginesya.es">info@ginesya.es</a></div>
+  <div class="rv d1"><b data-t="f1">Telefono</b><a href="tel:+393519665593">+39 351 966 5593</a><br><a href="tel:+34644955566">+34 644 955 566</a></div>
+  <div class="rv d2"><b data-t="f2">Negozio e social</b><a href="https://ginesya.store">ginesya.store</a><br><a href="https://www.instagram.com/ginesya_gin/">Instagram @ginesya_gin</a></div>
  </div>
  <div class="legal">
   <span>GINESYA CANARY ISLAND SL · NIF ESB44861029 · Calle Doctor Alfonso Chiscano Diaz s/n, Piso 1, 35019 Las Palmas de Gran Canaria (España)</span>
@@ -178,12 +222,12 @@ nav a{text-decoration:none}nav a:hover{color:var(--coral)}
 </div></footer>
 
 <style>
-#eta{position:fixed;inset:0;z-index:20;background:rgba(12,24,32,.96);display:grid;place-items:center;padding:20px;color:#fff;text-align:center}
-#eta[hidden]{display:none}
+#eta{position:fixed;inset:0;z-index:20;background:rgba(6,32,42,.96);display:grid;place-items:center;padding:20px;color:#fff;text-align:center;transition:opacity .6s}
+#eta[hidden]{display:none}#eta.out{opacity:0}
 #eta .box{max-width:460px}#eta img{height:44px;width:auto;margin:0 auto 24px;background:#fff;padding:8px 14px;border-radius:4px}
 #eta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-#eta button{font:700 16px Manrope,sans-serif;min-height:48px;padding:0 26px;border-radius:999px;cursor:pointer;border:2px solid #fff;background:transparent;color:#fff}
-#eta button.y{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
+#eta button{font:700 16px Manrope,sans-serif;min-height:50px;padding:0 28px;border-radius:999px;cursor:pointer;border:2px solid #fff;background:transparent;color:#fff}
+#eta button.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 </style>
 <div id="eta" role="dialog" aria-modal="true" aria-labelledby="eta-t"><div class="box">
  <img src="img/logo.png" alt="GINESYA">
@@ -196,22 +240,37 @@ nav a{text-decoration:none}nav a:hover{color:var(--coral)}
 <script>
 {
 const T={
-en:{n1:"Our gin",n2:"Handmade",n3:"About us",n4:"Trade",n5:"Contact",n6:"Work in progress",w0:"Work in progress",w1:"Gin is just the beginning. We are preparing new GINESYA projects with the same care and the same philosophy: small quantities, done well.",w2:"We will share the news here as it takes shape. Follow us on Instagram so you don't miss it.",h0:"Canary Botanicals · 42% vol",h1:"Gin from the Canary Islands, finished by hand.",h2:"Botanicals sourced in Gran Canaria, small-batch craft distillation, labels applied one by one. Two gins, a story of people.",h3:"Shop on ginesya.store",h4:"Trade buyer?",g0:"Two gins, two souls",g1:"Both 70 cl, 42% vol, with botanicals from the Canary Islands. You can tell them by the label: the diver and the mermaid.",g2:"Yellow label",g3:"Clean and direct. The gin for a classic G&T with a twist of lemon.",g4:"Coral label",g5:"Smooth and aromatic. Try it in a Mediterranean G&T with orange and rosemary.",m0:"Handmade, bottle by bottle",m1:"Every GINESYA bottle passes through our hands before it reaches yours. No machines in the packing.",m2:"Canary botanicals",m3:"We sourced them ourselves, straight from a farm in Gran Canaria.",m4:"Small batches",m5:"Distilled by an Italian craft distillery.",m6:"Hand-applied labels",m7:"Applied one by one, with the batch number stamped by hand.",c1:"GINESYA is the two of us. We built it with our own hands from day one: we collected the botanicals at a farm in Gran Canaria and took them to the distillery ourselves.",c2:"We registered the GINESYA® trademark in the European Union, had the diver and mermaid labels designed and chose to produce in small batches. It has been a long road and we gave it everything.",c4:"Gran Canaria, 2023: a car boot full of botanicals, the start of the adventure.",p0:"For wine shops, restaurants, bars and importers",p1:"Trade customers get a dedicated price list and volume terms.",p2:"Italy: direct orders delivered from our warehouse near Turin.",p3:"Outside Italy: we sell to trade customers only, with excise duty paid in the destination country.",p4:"Cases of 6 bottles, mixed cases available.",p5:"Request trade access",f0:"Contact",f1:"Phone",f2:"Shop and social",f3:"GINESYA® is a registered EU trademark. For adults of legal drinking age only. Please drink responsibly.",e0:"Are you 18 or over?",e1:"You must be of legal drinking age to visit this site.",e2:"Yes, enter",e3:"No",e4:"Sorry, this site is for adults only."},
-es:{n1:"El gin",n2:"Hecho a mano",n3:"Quiénes somos",n4:"Profesionales",n5:"Contacto",n6:"En marcha",w0:"Trabajos en marcha",w1:"El gin es solo el principio. Estamos preparando nuevos proyectos GINESYA, con el mismo cuidado y la misma filosofía: pocas cantidades, bien hechas.",w2:"Aquí contaremos las novedades a medida que tomen forma. Para no perdértelas, síguenos en Instagram.",h0:"Canary Botanicals · 42% vol",h1:"El gin de las Islas Canarias, terminado a mano.",h2:"Botánicos de Gran Canaria, destilación artesanal en pequeños lotes, etiquetas puestas una a una. Dos ginebras, una historia de personas.",h3:"Compra en ginesya.store",h4:"¿Eres profesional?",g0:"Dos ginebras, dos almas",g1:"Ambas de 70 cl y 42% vol, con botánicos de las Islas Canarias. Se reconocen por la etiqueta: la nadadora y la sirena.",g2:"Etiqueta amarilla",g3:"Esencial y directo. El gin para el gin-tonic clásico con piel de limón.",g4:"Etiqueta coral",g5:"Suave y aromático. Pruébalo en un gin-tonic mediterráneo con naranja y romero.",m0:"Hecho a mano, botella a botella",m1:"Cada botella GINESYA pasa por nuestras manos antes de llegar a las tuyas. Ninguna máquina en el envasado.",m2:"Botánicos canarios",m3:"Los recogimos nosotros mismos en una finca de Gran Canaria.",m4:"Pequeños lotes",m5:"Destilado por una destilería artesanal italiana.",m6:"Etiquetas a mano",m7:"Puestas una a una, con el número de lote sellado a mano.",c1:"GINESYA somos nosotros dos. Lo hemos construido con nuestras manos desde el primer día: fuimos a buscar los botánicos a una finca de Gran Canaria y los llevamos nosotros a la destilería.",c2:"Registramos la marca GINESYA® en la Unión Europea, encargamos las etiquetas de la nadadora y la sirena y elegimos producir en pequeños lotes. Ha sido un camino largo y lo hemos dado todo.",c4:"Gran Canaria, 2023: el maletero lleno de cajas de botánicos, el comienzo de la aventura.",p0:"Para vinotecas, restaurantes, bares e importadores",p1:"Los profesionales tienen una tarifa dedicada y condiciones por volumen.",p2:"Italia: pedidos directos con entrega desde nuestro almacén de Turín.",p3:"Fuera de Italia: vendemos solo a profesionales, con impuestos especiales pagados en el país de destino.",p4:"Cajas de 6 botellas, también mixtas.",p5:"Solicita el acceso profesional",f0:"Contacto",f1:"Teléfono",f2:"Tienda y redes",f3:"GINESYA® es una marca registrada en la Unión Europea. Venta solo a mayores de edad. Bebe con responsabilidad.",e0:"¿Tienes 18 años o más?",e1:"Para visitar la web de un producto alcohólico debes ser mayor de edad.",e2:"Sí, entrar",e3:"No",e4:"Lo sentimos, la web está reservada a mayores de edad."}
+en:{n1:"Our gin",n2:"Handmade",n3:"About us",n4:"Trade",n5:"Contact",n6:"Work in progress",h0:"Canary Botanicals · 42% vol",h1:"Gin from the Canary Islands, finished by hand.",h2:"Botanicals sourced in Gran Canaria, small-batch craft distillation, labels applied one by one. Two gins, a story of people.",h3:"Shop on ginesya.store",h4:"Trade buyer?",g0:"Two gins, two souls",g1:"Both 70 cl, 42% vol, with botanicals from the Canary Islands. You can tell them by the label: the diver and the mermaid.",g2:"Yellow label",g3:"Clean and direct. The gin for a classic G&T with a twist of lemon.",g4:"Coral label",g5:"Smooth and aromatic. Try it in a Mediterranean G&T with orange and rosemary.",m0:"Handmade, bottle by bottle",m1:"Every GINESYA bottle passes through our hands before it reaches yours. No machines in the packing.",m2:"Canary botanicals",m3:"We sourced them ourselves, straight from a farm in Gran Canaria.",m4:"Small batches",m5:"Distilled by an Italian craft distillery.",m6:"Hand-applied labels",m7:"Applied one by one, with the batch number stamped by hand.",c1:"GINESYA is the two of us. We built it with our own hands from day one: we collected the botanicals at a farm in Gran Canaria and took them to the distillery ourselves.",c2:"We registered the GINESYA® trademark in the European Union, had the diver and mermaid labels designed and chose to produce in small batches. It has been a long road and we gave it everything.",c4:"Gran Canaria, 2023: a car boot full of botanicals, the start of the adventure.",w0:"Work in progress",w1:"Gin is just the beginning. We are preparing new GINESYA projects with the same care and the same philosophy: small quantities, done well.",w2:"We will share the news here as it takes shape. Follow us on Instagram so you don't miss it.",p0:"For wine shops, restaurants, bars and importers",p1:"Trade customers get a dedicated price list and volume terms.",p2:"Italy: direct orders delivered from our warehouse near Turin.",p3:"Outside Italy: we sell to trade customers only, with excise duty paid in the destination country.",p4:"Cases of 6 bottles, mixed cases available.",p5:"Request trade access",f0:"Contact",f1:"Phone",f2:"Shop and social",f3:"GINESYA® is a registered EU trademark. For adults of legal drinking age only. Please drink responsibly.",e0:"Are you 18 or over?",e1:"You must be of legal drinking age to visit this site.",e2:"Yes, enter",e3:"No",e4:"Sorry, this site is for adults only.",mq:["Canary Botanicals","Handmade","Gran Canaria","Small batches","42% vol"]},
+es:{n1:"El gin",n2:"Hecho a mano",n3:"Quiénes somos",n4:"Profesionales",n5:"Contacto",n6:"En marcha",h0:"Canary Botanicals · 42% vol",h1:"El gin de las Islas Canarias, terminado a mano.",h2:"Botánicos de Gran Canaria, destilación artesanal en pequeños lotes, etiquetas puestas una a una. Dos ginebras, una historia de personas.",h3:"Compra en ginesya.store",h4:"¿Eres profesional?",g0:"Dos ginebras, dos almas",g1:"Ambas de 70 cl y 42% vol, con botánicos de las Islas Canarias. Se reconocen por la etiqueta: la nadadora y la sirena.",g2:"Etiqueta amarilla",g3:"Esencial y directo. El gin para el gin-tonic clásico con piel de limón.",g4:"Etiqueta coral",g5:"Suave y aromático. Pruébalo en un gin-tonic mediterráneo con naranja y romero.",m0:"Hecho a mano, botella a botella",m1:"Cada botella GINESYA pasa por nuestras manos antes de llegar a las tuyas. Ninguna máquina en el envasado.",m2:"Botánicos canarios",m3:"Los recogimos nosotros mismos en una finca de Gran Canaria.",m4:"Pequeños lotes",m5:"Destilado por una destilería artesanal italiana.",m6:"Etiquetas a mano",m7:"Puestas una a una, con el número de lote sellado a mano.",c1:"GINESYA somos nosotros dos. Lo hemos construido con nuestras manos desde el primer día: fuimos a buscar los botánicos a una finca de Gran Canaria y los llevamos nosotros a la destilería.",c2:"Registramos la marca GINESYA® en la Unión Europea, encargamos las etiquetas de la nadadora y la sirena y elegimos producir en pequeños lotes. Ha sido un camino largo y lo hemos dado todo.",c4:"Gran Canaria, 2023: el maletero lleno de cajas de botánicos, el comienzo de la aventura.",w0:"Trabajos en marcha",w1:"El gin es solo el principio. Estamos preparando nuevos proyectos GINESYA, con el mismo cuidado y la misma filosofía: pocas cantidades, bien hechas.",w2:"Aquí contaremos las novedades a medida que tomen forma. Para no perdértelas, síguenos en Instagram.",p0:"Para vinotecas, restaurantes, bares e importadores",p1:"Los profesionales tienen una tarifa dedicada y condiciones por volumen.",p2:"Italia: pedidos directos con entrega desde nuestro almacén de Turín.",p3:"Fuera de Italia: vendemos solo a profesionales, con impuestos especiales pagados en el país de destino.",p4:"Cajas de 6 botellas, también mixtas.",p5:"Solicita el acceso profesional",f0:"Contacto",f1:"Teléfono",f2:"Tienda y redes",f3:"GINESYA® es una marca registrada en la Unión Europea. Venta solo a mayores de edad. Bebe con responsabilidad.",e0:"¿Tienes 18 años o más?",e1:"Para visitar la web de un producto alcohólico debes ser mayor de edad.",e2:"Sí, entrar",e3:"No",e4:"Lo sentimos, la web está reservada a mayores de edad.",mq:["Canary Botanicals","Hecho a mano","Gran Canaria","Pequeños lotes","42% vol"]}
 };
 const els=[...document.querySelectorAll('[data-t]')];
-const IT={};els.forEach(e=>IT[e.dataset.t]=e.textContent);T.it=IT;
-const set=l=>{els.forEach(e=>{const v=T[l][e.dataset.t];if(v)e.textContent=v});document.documentElement.lang=l;
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+const IT={mq:["Canary Botanicals","Fatto a mano","Gran Canaria","Piccoli lotti","42% vol"]};els.forEach(e=>IT[e.dataset.t]=e.textContent);T.it=IT;
+const h1=document.getElementById('h1'),mq=document.getElementById('mq');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const words=s=>s.split(' ').map((w,i)=>`<span style="animation-delay:${(1.2+i*.09).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+const set=(l,first)=>{els.forEach(e=>{const v=T[l][e.dataset.t];if(v&&e!==h1)e.textContent=v});
+ if(first)h1.innerHTML=words(T[l].h1);else h1.textContent=T[l].h1;
+ const row=T[l].mq.map(s=>`<span>${esc(s)}</span><span>✦</span>`).join('');mq.innerHTML=row+row+row+row;
+ document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  try{localStorage.setItem('gy-lang',l)}catch(e){}};
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
-let l='it';try{l=localStorage.getItem('gy-lang')||''}catch(e){}
-if(!l){const n=(navigator.language||'it').slice(0,2);l=T[n]?n:(n==='it'?'it':'en')}
-set(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l,false)));
+let l='';try{l=localStorage.getItem('gy-lang')||''}catch(e){}
+if(!T[l]){const n=(navigator.language||'it').slice(0,2);l=T[n]?n:'en'}
+set(l,true);
+const bub=document.getElementById('bub');
+bub.innerHTML=Array.from({length:22},()=>{const s=6+Math.random()*22;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(9+Math.random()*12).toFixed(1)}s;animation-delay:${(-Math.random()*20).toFixed(1)}s"></i>`}).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const hd=document.getElementById('hd'),px=[...document.querySelectorAll('.px')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tick=false;
+const onScroll=()=>{hd.classList.toggle('solid',scrollY>40);
+ if(!reduce)px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translateY(${(k*-40).toFixed(1)}px) scale(1.12)`});tick=false};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 const eta=document.getElementById('eta');
 let ok=false;try{ok=localStorage.getItem('gy-eta')==='1'}catch(e){}
-if(ok)eta.hidden=true;
-document.getElementById('si').addEventListener('click',()=>{eta.hidden=true;try{localStorage.setItem('gy-eta','1')}catch(e){}});
+if(ok){eta.hidden=true;document.body.classList.add('go')}
+document.getElementById('si').addEventListener('click',()=>{eta.classList.add('out');document.body.classList.add('go');setTimeout(()=>eta.hidden=true,600);try{localStorage.setItem('gy-eta','1')}catch(e){}});
 document.getElementById('no').addEventListener('click',()=>{document.getElementById('nomsg').hidden=false});
 }
 </script>
