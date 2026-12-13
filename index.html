@@ -27,23 +27,23 @@ h2{font-size:clamp(34px,5vw,54px)}p{margin:0 0 1em;max-width:60ch}a{color:inheri
 
 <style>
 header{position:fixed;inset:0 0 auto;z-index:10;transition:background .4s,box-shadow .4s}
-header.solid{background:rgba(255,255,255,.97);box-shadow:0 2px 20px rgba(0,0,0,.18)}
+header.solid{background:rgba(6,32,42,.96);box-shadow:0 2px 20px rgba(0,0,0,.35)}
 header .w{display:flex;align-items:center;gap:20px;min-height:72px}
-header .logo{background:#fff;border-radius:6px;padding:6px 12px}
+header .logo{display:block;padding:4px 0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
 header .logo img{height:34px;width:auto}
+@media(max-width:480px){header .logo img{height:24px}}
 nav{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
 nav a{text-decoration:none;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-header.solid nav a{color:var(--ink);text-shadow:none}nav a:hover{color:var(--yellow)!important}
+header.solid nav a{text-shadow:none}nav a:hover{color:var(--yellow)!important}
 .lang{display:flex;gap:4px}
 .lang button{font:600 13px Manrope,sans-serif;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);border-radius:6px;min-width:40px;min-height:36px;cursor:pointer;color:#fff}
-header.solid .lang button{border-color:#d5dde0;background:#fff;color:var(--ink)}
 .lang button[aria-pressed=true]{background:var(--yellow)!important;color:var(--ink)!important;border-color:var(--yellow)!important}
 @media(max-width:900px){nav{display:none}.lang{margin-left:auto}}
 </style>
 <header id="hd"><div class="w">
- <a class="logo" href="#top" aria-label="GINESYA"><img src="img/logo.png" alt="GINESYA® Canary Botanicals"></a>
+ <a class="logo" href="#top" aria-label="GINESYA"><img src="img/logo-etichetta.png" alt="GINESYA®" width="720" height="133"></a>
  <nav>
-  <a href="#gin" data-t="n1">Il gin</a><a href="#mano" data-t="n2">Fatto a mano</a><a href="#noi" data-t="n3">Chi siamo</a><a href="#lavori" data-t="n6">Lavori in corso</a><a href="#pro" data-t="n4">Professionisti</a><a href="#contatti" data-t="n5">Contatti</a>
+  <a href="#gin" data-t="n1">Il gin</a><a href="#mano" data-t="n2">Fatto a mano</a><a href="#noi" data-t="n3">Chi siamo</a><a href="#dove" data-t="n7">Dove trovarci</a><a href="#lavori" data-t="n6">Lavori in corso</a><a href="#pro" data-t="n4">Professionisti</a><a href="#contatti" data-t="n5">Contatti</a>
  </nav>
  <div class="lang" role="group" aria-label="Lingua"><button data-l="it" aria-pressed="true">IT</button><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button></div>
 </div></header>
@@ -167,6 +167,36 @@ body:not(.go) .hero *{animation-play-state:paused!important}
 </div></section>
 
 <style>
+#dove{background:var(--sea);padding:110px 0;position:relative}
+#dove .intro{margin-bottom:40px}
+#dove h3{font-size:24px;color:var(--yellow);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+#dove .grp{margin-bottom:44px}
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.shop{background:rgba(255,255,255,.06);border:1px solid rgba(70,211,214,.25);border-radius:10px;padding:22px 22px 18px;transition:transform .35s,border-color .35s,background .35s}
+.shop:hover{transform:translateY(-4px);border-color:var(--aqua);background:rgba(255,255,255,.09)}
+.shop b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:#fff;line-height:1.2;margin-bottom:6px}
+.shop span{display:block;color:#cfe1e2;font-size:15px}
+.shop a{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--aqua);text-decoration:none}.shop a:hover{text-decoration:underline}
+.shop.on{border-style:dashed}
+#dove .note{color:#cfe1e2;max-width:62ch}
+#dove .note a{color:var(--yellow);font-weight:700}
+</style>
+<section id="dove"><div class="w">
+ <h2 class="rv" data-t="s0">Dove trovarci</h2>
+ <p class="intro rv d1" data-t="s1">I locali e i negozi dove puoi trovare GINESYA. L'elenco cresce man mano che arrivano nuovi amici.</p>
+ <div class="grp rv d1"><h3 data-t="s2">Italia</h3><div class="shops" id="shops-it"></div></div>
+ <div class="grp rv d2"><h3 data-t="s3">Estero</h3><p class="note" data-t="s4">Stiamo selezionando i primi importatori. Se sei un operatore professionale e vuoi portare GINESYA nel tuo paese, scrivici.</p><p class="note"><a href="mailto:info@ginesya.es">info@ginesya.es</a></p></div>
+ <div class="grp rv d3"><h3>Online</h3><div class="shops"><div class="shop on"><b>ginesya.store</b><span data-t="s5">Il nostro negozio online, con spedizione in tutta Italia.</span><a href="https://ginesya.store" data-t="s6">Vai al negozio →</a></div></div></div>
+</div></section>
+<script>
+// Elenco punti vendita: aggiungere qui nuove voci {n:nome, a:indirizzo, c:città}
+window.GY_SHOPS={it:[
+ {n:"Minosse",a:"Via Machiavelli, 23",c:"00185 Roma"},
+ {n:"Sentidos · Bodega Española",a:"Via Indipendenza, 54",c:"27100 Pavia"}
+]};
+</script>
+
+<style>
 #lavori{position:relative;padding:130px 0;overflow:hidden;color:#fff;background:var(--deep)}
 #lavori .bg{position:absolute;inset:-15% 0;background:url(img/palme.jpg) center/cover;opacity:.45}
 #lavori::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,32,42,.2),rgba(6,32,42,.85))}
@@ -224,13 +254,13 @@ body:not(.go) .hero *{animation-play-state:paused!important}
 <style>
 #eta{position:fixed;inset:0;z-index:20;background:rgba(6,32,42,.96);display:grid;place-items:center;padding:20px;color:#fff;text-align:center;transition:opacity .6s}
 #eta[hidden]{display:none}#eta.out{opacity:0}
-#eta .box{max-width:460px}#eta img{height:44px;width:auto;margin:0 auto 24px;background:#fff;padding:8px 14px;border-radius:4px}
+#eta .box{max-width:460px}#eta img{height:46px;width:auto;margin:0 auto 28px}
 #eta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 #eta button{font:700 16px Manrope,sans-serif;min-height:50px;padding:0 28px;border-radius:999px;cursor:pointer;border:2px solid #fff;background:transparent;color:#fff}
 #eta button.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 </style>
 <div id="eta" role="dialog" aria-modal="true" aria-labelledby="eta-t"><div class="box">
- <img src="img/logo.png" alt="GINESYA">
+ <img src="img/logo-etichetta.png" alt="GINESYA®">
  <h2 id="eta-t" style="font-size:30px" data-t="e0">Hai almeno 18 anni?</h2>
  <p data-t="e1">Per visitare il sito di un prodotto alcolico devi essere maggiorenne.</p>
  <div class="row"><button class="y" id="si" data-t="e2">Sì, entra</button><button id="no" data-t="e3">No</button></div>
@@ -240,18 +270,20 @@ body:not(.go) .hero *{animation-play-state:paused!important}
 <script>
 {
 const T={
-en:{n1:"Our gin",n2:"Handmade",n3:"About us",n4:"Trade",n5:"Contact",n6:"Work in progress",h0:"Canary Botanicals · 42% vol",h1:"Gin from the Canary Islands, finished by hand.",h2:"Botanicals sourced in Gran Canaria, small-batch craft distillation, labels applied one by one. Two gins, a story of people.",h3:"Shop on ginesya.store",h4:"Trade buyer?",g0:"Two gins, two souls",g1:"Both 70 cl, 42% vol, with botanicals from the Canary Islands. You can tell them by the label: the diver and the mermaid.",g2:"Yellow label",g3:"Clean and direct. The gin for a classic G&T with a twist of lemon.",g4:"Coral label",g5:"Smooth and aromatic. Try it in a Mediterranean G&T with orange and rosemary.",m0:"Handmade, bottle by bottle",m1:"Every GINESYA bottle passes through our hands before it reaches yours. No machines in the packing.",m2:"Canary botanicals",m3:"We sourced them ourselves, straight from a farm in Gran Canaria.",m4:"Small batches",m5:"Distilled by an Italian craft distillery.",m6:"Hand-applied labels",m7:"Applied one by one, with the batch number stamped by hand.",c1:"GINESYA is the two of us. We built it with our own hands from day one: we collected the botanicals at a farm in Gran Canaria and took them to the distillery ourselves.",c2:"We registered the GINESYA® trademark in the European Union, had the diver and mermaid labels designed and chose to produce in small batches. It has been a long road and we gave it everything.",c4:"Gran Canaria, 2023: a car boot full of botanicals, the start of the adventure.",w0:"Work in progress",w1:"Gin is just the beginning. We are preparing new GINESYA projects with the same care and the same philosophy: small quantities, done well.",w2:"We will share the news here as it takes shape. Follow us on Instagram so you don't miss it.",p0:"For wine shops, restaurants, bars and importers",p1:"Trade customers get a dedicated price list and volume terms.",p2:"Italy: direct orders delivered from our warehouse near Turin.",p3:"Outside Italy: we sell to trade customers only, with excise duty paid in the destination country.",p4:"Cases of 6 bottles, mixed cases available.",p5:"Request trade access",f0:"Contact",f1:"Phone",f2:"Shop and social",f3:"GINESYA® is a registered EU trademark. For adults of legal drinking age only. Please drink responsibly.",e0:"Are you 18 or over?",e1:"You must be of legal drinking age to visit this site.",e2:"Yes, enter",e3:"No",e4:"Sorry, this site is for adults only.",mq:["Canary Botanicals","Handmade","Gran Canaria","Small batches","42% vol"]},
-es:{n1:"El gin",n2:"Hecho a mano",n3:"Quiénes somos",n4:"Profesionales",n5:"Contacto",n6:"En marcha",h0:"Canary Botanicals · 42% vol",h1:"El gin de las Islas Canarias, terminado a mano.",h2:"Botánicos de Gran Canaria, destilación artesanal en pequeños lotes, etiquetas puestas una a una. Dos ginebras, una historia de personas.",h3:"Compra en ginesya.store",h4:"¿Eres profesional?",g0:"Dos ginebras, dos almas",g1:"Ambas de 70 cl y 42% vol, con botánicos de las Islas Canarias. Se reconocen por la etiqueta: la nadadora y la sirena.",g2:"Etiqueta amarilla",g3:"Esencial y directo. El gin para el gin-tonic clásico con piel de limón.",g4:"Etiqueta coral",g5:"Suave y aromático. Pruébalo en un gin-tonic mediterráneo con naranja y romero.",m0:"Hecho a mano, botella a botella",m1:"Cada botella GINESYA pasa por nuestras manos antes de llegar a las tuyas. Ninguna máquina en el envasado.",m2:"Botánicos canarios",m3:"Los recogimos nosotros mismos en una finca de Gran Canaria.",m4:"Pequeños lotes",m5:"Destilado por una destilería artesanal italiana.",m6:"Etiquetas a mano",m7:"Puestas una a una, con el número de lote sellado a mano.",c1:"GINESYA somos nosotros dos. Lo hemos construido con nuestras manos desde el primer día: fuimos a buscar los botánicos a una finca de Gran Canaria y los llevamos nosotros a la destilería.",c2:"Registramos la marca GINESYA® en la Unión Europea, encargamos las etiquetas de la nadadora y la sirena y elegimos producir en pequeños lotes. Ha sido un camino largo y lo hemos dado todo.",c4:"Gran Canaria, 2023: el maletero lleno de cajas de botánicos, el comienzo de la aventura.",w0:"Trabajos en marcha",w1:"El gin es solo el principio. Estamos preparando nuevos proyectos GINESYA, con el mismo cuidado y la misma filosofía: pocas cantidades, bien hechas.",w2:"Aquí contaremos las novedades a medida que tomen forma. Para no perdértelas, síguenos en Instagram.",p0:"Para vinotecas, restaurantes, bares e importadores",p1:"Los profesionales tienen una tarifa dedicada y condiciones por volumen.",p2:"Italia: pedidos directos con entrega desde nuestro almacén de Turín.",p3:"Fuera de Italia: vendemos solo a profesionales, con impuestos especiales pagados en el país de destino.",p4:"Cajas de 6 botellas, también mixtas.",p5:"Solicita el acceso profesional",f0:"Contacto",f1:"Teléfono",f2:"Tienda y redes",f3:"GINESYA® es una marca registrada en la Unión Europea. Venta solo a mayores de edad. Bebe con responsabilidad.",e0:"¿Tienes 18 años o más?",e1:"Para visitar la web de un producto alcohólico debes ser mayor de edad.",e2:"Sí, entrar",e3:"No",e4:"Lo sentimos, la web está reservada a mayores de edad.",mq:["Canary Botanicals","Hecho a mano","Gran Canaria","Pequeños lotes","42% vol"]}
+en:{n1:"Our gin",n2:"Handmade",n3:"About us",n4:"Trade",n5:"Contact",n6:"Work in progress",n7:"Where to find us",s0:"Where to find us",s1:"The bars, restaurants and shops where you can find GINESYA. The list grows as new friends join.",s2:"Italy",s3:"Outside Italy",s4:"We are selecting our first importers. If you are a trade buyer and want to bring GINESYA to your country, write to us.",s5:"Our online shop, delivering across Italy.",s6:"Go to the shop →",s7:"Open in Maps →",h0:"Canary Botanicals · 42% vol",h1:"Gin from the Canary Islands, finished by hand.",h2:"Botanicals sourced in Gran Canaria, small-batch craft distillation, labels applied one by one. Two gins, a story of people.",h3:"Shop on ginesya.store",h4:"Trade buyer?",g0:"Two gins, two souls",g1:"Both 70 cl, 42% vol, with botanicals from the Canary Islands. You can tell them by the label: the diver and the mermaid.",g2:"Yellow label",g3:"Clean and direct. The gin for a classic G&T with a twist of lemon.",g4:"Coral label",g5:"Smooth and aromatic. Try it in a Mediterranean G&T with orange and rosemary.",m0:"Handmade, bottle by bottle",m1:"Every GINESYA bottle passes through our hands before it reaches yours. No machines in the packing.",m2:"Canary botanicals",m3:"We sourced them ourselves, straight from a farm in Gran Canaria.",m4:"Small batches",m5:"Distilled by an Italian craft distillery.",m6:"Hand-applied labels",m7:"Applied one by one, with the batch number stamped by hand.",c1:"GINESYA is the two of us. We built it with our own hands from day one: we collected the botanicals at a farm in Gran Canaria and took them to the distillery ourselves.",c2:"We registered the GINESYA® trademark in the European Union, had the diver and mermaid labels designed and chose to produce in small batches. It has been a long road and we gave it everything.",c4:"Gran Canaria, 2023: a car boot full of botanicals, the start of the adventure.",w0:"Work in progress",w1:"Gin is just the beginning. We are preparing new GINESYA projects with the same care and the same philosophy: small quantities, done well.",w2:"We will share the news here as it takes shape. Follow us on Instagram so you don't miss it.",p0:"For wine shops, restaurants, bars and importers",p1:"Trade customers get a dedicated price list and volume terms.",p2:"Italy: direct orders delivered from our warehouse near Turin.",p3:"Outside Italy: we sell to trade customers only, with excise duty paid in the destination country.",p4:"Cases of 6 bottles, mixed cases available.",p5:"Request trade access",f0:"Contact",f1:"Phone",f2:"Shop and social",f3:"GINESYA® is a registered EU trademark. For adults of legal drinking age only. Please drink responsibly.",e0:"Are you 18 or over?",e1:"You must be of legal drinking age to visit this site.",e2:"Yes, enter",e3:"No",e4:"Sorry, this site is for adults only.",mq:["Canary Botanicals","Handmade","Gran Canaria","Small batches","42% vol"]},
+es:{n1:"El gin",n2:"Hecho a mano",n3:"Quiénes somos",n4:"Profesionales",n5:"Contacto",n6:"En marcha",n7:"Dónde encontrarnos",s0:"Dónde encontrarnos",s1:"Los locales y tiendas donde puedes encontrar GINESYA. La lista crece a medida que llegan nuevos amigos.",s2:"Italia",s3:"Fuera de Italia",s4:"Estamos seleccionando a los primeros importadores. Si eres profesional y quieres llevar GINESYA a tu país, escríbenos.",s5:"Nuestra tienda online, con envíos a toda Italia.",s6:"Ir a la tienda →",s7:"Abrir en Maps →",h0:"Canary Botanicals · 42% vol",h1:"El gin de las Islas Canarias, terminado a mano.",h2:"Botánicos de Gran Canaria, destilación artesanal en pequeños lotes, etiquetas puestas una a una. Dos ginebras, una historia de personas.",h3:"Compra en ginesya.store",h4:"¿Eres profesional?",g0:"Dos ginebras, dos almas",g1:"Ambas de 70 cl y 42% vol, con botánicos de las Islas Canarias. Se reconocen por la etiqueta: la nadadora y la sirena.",g2:"Etiqueta amarilla",g3:"Esencial y directo. El gin para el gin-tonic clásico con piel de limón.",g4:"Etiqueta coral",g5:"Suave y aromático. Pruébalo en un gin-tonic mediterráneo con naranja y romero.",m0:"Hecho a mano, botella a botella",m1:"Cada botella GINESYA pasa por nuestras manos antes de llegar a las tuyas. Ninguna máquina en el envasado.",m2:"Botánicos canarios",m3:"Los recogimos nosotros mismos en una finca de Gran Canaria.",m4:"Pequeños lotes",m5:"Destilado por una destilería artesanal italiana.",m6:"Etiquetas a mano",m7:"Puestas una a una, con el número de lote sellado a mano.",c1:"GINESYA somos nosotros dos. Lo hemos construido con nuestras manos desde el primer día: fuimos a buscar los botánicos a una finca de Gran Canaria y los llevamos nosotros a la destilería.",c2:"Registramos la marca GINESYA® en la Unión Europea, encargamos las etiquetas de la nadadora y la sirena y elegimos producir en pequeños lotes. Ha sido un camino largo y lo hemos dado todo.",c4:"Gran Canaria, 2023: el maletero lleno de cajas de botánicos, el comienzo de la aventura.",w0:"Trabajos en marcha",w1:"El gin es solo el principio. Estamos preparando nuevos proyectos GINESYA, con el mismo cuidado y la misma filosofía: pocas cantidades, bien hechas.",w2:"Aquí contaremos las novedades a medida que tomen forma. Para no perdértelas, síguenos en Instagram.",p0:"Para vinotecas, restaurantes, bares e importadores",p1:"Los profesionales tienen una tarifa dedicada y condiciones por volumen.",p2:"Italia: pedidos directos con entrega desde nuestro almacén de Turín.",p3:"Fuera de Italia: vendemos solo a profesionales, con impuestos especiales pagados en el país de destino.",p4:"Cajas de 6 botellas, también mixtas.",p5:"Solicita el acceso profesional",f0:"Contacto",f1:"Teléfono",f2:"Tienda y redes",f3:"GINESYA® es una marca registrada en la Unión Europea. Venta solo a mayores de edad. Bebe con responsabilidad.",e0:"¿Tienes 18 años o más?",e1:"Para visitar la web de un producto alcohólico debes ser mayor de edad.",e2:"Sí, entrar",e3:"No",e4:"Lo sentimos, la web está reservada a mayores de edad.",mq:["Canary Botanicals","Hecho a mano","Gran Canaria","Pequeños lotes","42% vol"]}
 };
 const els=[...document.querySelectorAll('[data-t]')];
-const IT={mq:["Canary Botanicals","Fatto a mano","Gran Canaria","Piccoli lotti","42% vol"]};els.forEach(e=>IT[e.dataset.t]=e.textContent);T.it=IT;
+const IT={s7:"Apri in Maps →",mq:["Canary Botanicals","Fatto a mano","Gran Canaria","Piccoli lotti","42% vol"]};els.forEach(e=>IT[e.dataset.t]=e.textContent);T.it=IT;
 const h1=document.getElementById('h1'),mq=document.getElementById('mq');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const words=s=>s.split(' ').map((w,i)=>`<span style="animation-delay:${(1.2+i*.09).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+const renderShops=lab=>{const box=document.getElementById('shops-it');if(!box)return;
+ box.innerHTML=(window.GY_SHOPS.it||[]).map(x=>`<div class="shop"><b>${esc(x.n)}</b><span>${esc(x.a)}</span><span>${esc(x.c)}</span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.n+', '+x.a+', '+x.c)}" target="_blank" rel="noopener">${esc(lab)}</a></div>`).join('')};
 const set=(l,first)=>{els.forEach(e=>{const v=T[l][e.dataset.t];if(v&&e!==h1)e.textContent=v});
  if(first)h1.innerHTML=words(T[l].h1);else h1.textContent=T[l].h1;
  const row=T[l].mq.map(s=>`<span>${esc(s)}</span><span>✦</span>`).join('');mq.innerHTML=row+row+row+row;
- document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ renderShops(T[l].s7);document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  try{localStorage.setItem('gy-lang',l)}catch(e){}};
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l,false)));
 let l='';try{l=localStorage.getItem('gy-lang')||''}catch(e){}
