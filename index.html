@@ -29,7 +29,8 @@ h2{font-size:clamp(34px,5vw,54px)}p{margin:0 0 1em;max-width:60ch}a{color:inheri
 header{position:fixed;inset:0 0 auto;z-index:10;transition:background .4s,box-shadow .4s}
 header.solid{background:rgba(6,32,42,.96);box-shadow:0 2px 20px rgba(0,0,0,.35)}
 header .w{display:flex;align-items:center;gap:20px;min-height:72px}
-header .logo{display:block;padding:4px 0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+header .logo{display:flex;align-items:flex-start;gap:2px;padding:4px 0;text-decoration:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.reg{font:700 15px/1 Manrope,system-ui,sans-serif;background:linear-gradient(160deg,#fff 0%,#c9d6e2 40%,#6d7f93 75%,#e8eef3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:-2px}
 header .logo img{height:34px;width:auto}
 @media(max-width:480px){header .logo img{height:24px}}
 nav{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
@@ -41,7 +42,7 @@ header.solid nav a{text-shadow:none}nav a:hover{color:var(--yellow)!important}
 @media(max-width:900px){nav{display:none}.lang{margin-left:auto}}
 </style>
 <header id="hd"><div class="w">
- <a class="logo" href="#top" aria-label="GINESYA"><img src="img/logo-etichetta.png" alt="GINESYA®" width="720" height="133"></a>
+ <a class="logo" href="#top" aria-label="GINESYA"><img src="img/logo-etichetta.png" alt="GINESYA®" width="720" height="133"><span class="reg" aria-hidden="true">®</span></a>
  <nav>
   <a href="#gin" data-t="n1">Il gin</a><a href="#mano" data-t="n2">Fatto a mano</a><a href="#noi" data-t="n3">Chi siamo</a><a href="#dove" data-t="n7">Dove trovarci</a><a href="#lavori" data-t="n6">Lavori in corso</a><a href="#pro" data-t="n4">Professionisti</a><a href="#contatti" data-t="n5">Contatti</a>
  </nav>
@@ -191,7 +192,7 @@ body:not(.go) .hero *{animation-play-state:paused!important}
 <script>
 // Elenco punti vendita: aggiungere qui nuove voci {n:nome, a:indirizzo, c:città}
 window.GY_SHOPS={it:[
- {n:"Minosse",a:"Via Machiavelli, 23",c:"00185 Roma"},
+ {n:"Salotto Caronte",a:"Via Machiavelli, 23",c:"00185 Roma"},
  {n:"Sentidos · Bodega Española",a:"Via Indipendenza, 54",c:"27100 Pavia"}
 ]};
 </script>
@@ -254,13 +255,13 @@ window.GY_SHOPS={it:[
 <style>
 #eta{position:fixed;inset:0;z-index:20;background:rgba(6,32,42,.96);display:grid;place-items:center;padding:20px;color:#fff;text-align:center;transition:opacity .6s}
 #eta[hidden]{display:none}#eta.out{opacity:0}
-#eta .box{max-width:460px}#eta img{height:46px;width:auto;margin:0 auto 28px}
+#eta .box{max-width:460px}#eta .etalogo{display:flex;justify-content:center;align-items:flex-start;gap:3px;margin:0 auto 28px}#eta img{height:46px;width:auto}#eta .reg{font-size:17px}
 #eta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 #eta button{font:700 16px Manrope,sans-serif;min-height:50px;padding:0 28px;border-radius:999px;cursor:pointer;border:2px solid #fff;background:transparent;color:#fff}
 #eta button.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 </style>
 <div id="eta" role="dialog" aria-modal="true" aria-labelledby="eta-t"><div class="box">
- <img src="img/logo-etichetta.png" alt="GINESYA®">
+ <div class="etalogo"><img src="img/logo-etichetta.png" alt="GINESYA®"><span class="reg" aria-hidden="true">®</span></div>
  <h2 id="eta-t" style="font-size:30px" data-t="e0">Hai almeno 18 anni?</h2>
  <p data-t="e1">Per visitare il sito di un prodotto alcolico devi essere maggiorenne.</p>
  <div class="row"><button class="y" id="si" data-t="e2">Sì, entra</button><button id="no" data-t="e3">No</button></div>
