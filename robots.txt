@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ginesya.es/sitemap.xml
